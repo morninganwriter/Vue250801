@@ -1,9 +1,14 @@
 <template>
   <div>
     <h3>App组件</h3>
-    <input type="radio" value="0" v-model="sex" />男
-    <input type="radio" value="1" v-model="sex" />女
-    <p>{{ sex }}</p>
+    <select v-model="city">
+      <option value="" selected>请选择就业城市:</option>
+      <option value="bj">北京</option>
+      <option value="sh">上海</option>
+      <option value="gz">广州</option>
+      <option value="sz">深圳</option>
+    </select>
+    <p>{{ city }}</p>
   </div>
 </template>
 
@@ -12,7 +17,7 @@ export default {
   name: "App",
   data() {
     return {
-      sex: "0",
+      city: "",
     };
   },
 };
