@@ -1,8 +1,7 @@
 <template>
   <div>
     <h3>App组件</h3>
-    <select v-model="city">
-      <option value="" selected>请选择就业城市:</option>
+    <select v-model="city" multiple size="4">
       <option value="bj">北京</option>
       <option value="sh">上海</option>
       <option value="gz">广州</option>
@@ -17,7 +16,7 @@ export default {
   name: "App",
   data() {
     return {
-      city: "",
+      city: ['bj','sz'],
     };
   },
 };
