@@ -1,29 +1,24 @@
 <template>
   <div>
     <h3>App组件</h3>
-    <select v-model="city">
-      <option value="" selected>请选择就业城市:</option>
-      <option v-for="item in options" :key="item.id" :value="item.value">
-        {{ item.text }}
-      </option>
-    </select>
-    <p>{{ city }}</p>
+    <button @click="msg = 'tom'">改变msg</button>
+    <p>{{ msg }}</p>
+    <hr />
+    <my-child v-bind:msg="msg"></my-child>
   </div>
 </template>
 
 <script>
+import MyChild from "./components/MyChild.vue";
 export default {
   name: "App",
   data() {
     return {
-      city: "",
-      options: [
-        { id: 1, value: "bj", text: "北京" },
-        { id: 2, value: "sh", text: "上海" },
-        { id: 3, value: "gz", text: "广州" },
-        { id: 4, value: "sz", text: "深圳" },
-      ],
+      msg: "hello",
     };
+  },
+  components: {
+    MyChild,
   },
 };
 </script>
